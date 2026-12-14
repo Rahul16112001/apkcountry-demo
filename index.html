@@ -1801,9 +1801,9 @@ input[type=file]{padding:12px;font-size:13px}
 		if (saved === 'en') return;
 		if (['ar', 'ur', 'fa', 'iw'].indexOf(saved) > -1) document.documentElement.dir = 'rtl';
 		var holder = document.createElement('div');
-		holder.id = 'gt'; holder.hidden = true;
+		holder.id = 'gt'; holder.style.cssText = 'position:absolute;left:-9999px';
 		document.body.append(holder);
-		window.apkcTranslate = function () { new window.google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'gt'); };
+		window.apkcTranslate = function () { new window.google.translate.TranslateElement({ pageLanguage: 'en' }, 'gt'); };
 		var js = document.createElement('script');
 		js.src = 'https://translate.google.com/translate_a/element.js?cb=apkcTranslate';
 		document.body.append(js);
